@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T06:03:18.023331+00:00",
+  "generated_at": "2026-12-09T19:58:29.966054+00:00",
   "mods": [
     {
       "file": "better-map-markers.yml",
@@ -38,7 +38,7 @@
       "dependencies": [],
       "published_at": "2026-12-09T02:13:59Z",
       "size": 63441,
-      "downloads": 21
+      "downloads": 22
     },
     {
       "file": "compact-splitters.yml",
@@ -57,7 +57,7 @@
       "dependencies": [],
       "published_at": "2026-12-09T02:14:38Z",
       "size": 63616,
-      "downloads": 17
+      "downloads": 18
     },
     {
       "file": "elevator-qol.yml",
@@ -76,7 +76,7 @@
       "dependencies": [],
       "published_at": "2026-12-09T02:14:42Z",
       "size": 67936,
-      "downloads": 21
+      "downloads": 22
     },
     {
       "file": "freecam-toggle.yml",
@@ -133,7 +133,7 @@
       "dependencies": [],
       "published_at": "2026-12-09T02:14:49Z",
       "size": 68950,
-      "downloads": 45
+      "downloads": 46
     },
     {
       "file": "mscore.yml",
@@ -155,7 +155,7 @@
       ],
       "published_at": "2026-12-08T19:31:53Z",
       "size": 720530,
-      "downloads": 422
+      "downloads": 423
     },
     {
       "file": "multiplayer-qol.yml",
@@ -212,7 +212,7 @@
       "dependencies": [],
       "published_at": "2026-12-09T02:15:01Z",
       "size": 68974,
-      "downloads": 14
+      "downloads": 15
     },
     {
       "file": "ship-qol.yml",
@@ -231,7 +231,7 @@
       "dependencies": [],
       "published_at": "2026-12-09T02:15:02Z",
       "size": 36513,
-      "downloads": 17
+      "downloads": 18
     },
     {
       "file": "station-map.yml",
@@ -250,7 +250,7 @@
       "dependencies": [],
       "published_at": "2026-12-09T02:15:03Z",
       "size": 228043,
-      "downloads": 36
+      "downloads": 37
     }
   ]
 }
