@@ -1,0 +1,224 @@
+#!/usr/bin/env python3
+"""
+Validates mods/*.yml entries and builds index.json for E3ModManagerModList.
+Usage:
+  python scripts/build_index.py --validate-only   # PR CI check
+  python scripts/build_index.py                   # Build and write index.json
+"""
+
+import argparse
+import datetime
+import json
+import os
+import re
+import sys
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+try:
+    import yaml
+except ImportError:
+    print("ERROR: PyYAML is required (pip install pyyaml)", file=sys.stderr)
+    sys.exit(1)
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+MODS_DIR = REPO_ROOT / "mods"
+INDEX_PATH = REPO_ROOT / "index.json"
+GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "")
+
+REPO_RE = re.compile(
+    r"^(?:https?://(?:www\.)?github\.com/)?([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+?)(?:\.git)?/?$"
+)
+
+
+def normalize_repo(raw: str) -> str:
+    match = REPO_RE.match(raw.strip())
+    if not match:
+        raise ValueError(f"Invalid GitHub repo format: {raw!r}")
+    return match.group(1)
+
+
+def github_get(url: str, accept: str = "application/vnd.github+json") -> bytes:
+    headers = {
+        "User-Agent": "E3ModManagerModList-Indexer/1.0",
+        "Accept": accept,
+    }
+    if GITHUB_TOKEN:
+        headers["Authorization"] = f"Bearer {GITHUB_TOKEN}"
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        return resp.read()
+
+
+def parse_mscore_manifest(text: str) -> dict:
+    data = {}
+    for line in text.splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or line.startswith(";"):
+            continue
+        if "=" in line:
+            k, v = line.split("=", 1)
+            data[k.strip().lower()] = v.strip()
+    required = ["name", "version", "zip", "sha256", "size"]
+    missing = [k for k in required if not data.get(k)]
+    if missing:
+        raise ValueError(f"manifest.txt missing required keys: {missing}")
+    deps = []
+    if data.get("min_mscore_native"):
+        deps.append({"repo": "xxalex3xx97/MSCore", "version": f">= {data['min_mscore_native']}"})
+    return {
+        "format": "mscore",
+        "name": data["name"],
+        "version": data["version"],
+        "game_versions": [],
+        "zip": data["zip"],
+        "sha256": data["sha256"],
+        "size": int(data["size"]),
+        "description": None,
+        "icon": None,
+        "dependencies": deps,
+    }
+
+
+def parse_e3_yml(text: str) -> dict:
+    doc = yaml.safe_load(text)
+    if not isinstance(doc, dict):
+        raise ValueError("e3.yml must be a YAML mapping")
+    required = ["name", "version", "game-versions", "zip", "sha-256", "size"]
+    missing = [k for k in required if doc.get(k) is None]
+    if missing:
+        raise ValueError(f"e3.yml missing required fields: {missing}")
+    if not isinstance(doc["game-versions"], list):
+        raise ValueError("e3.yml game-versions must be a list")
+    deps = []
+    for dep in doc.get("dependencies") or []:
+        if not isinstance(dep, dict) or not dep.get("repo") or not dep.get("version"):
+            raise ValueError("Each dependency in e3.yml must have 'repo' and 'version'")
+        deps.append({"repo": normalize_repo(str(dep["repo"])), "version": str(dep["version"])})
+    return {
+        "format": "e3",
+        "name": str(doc["name"]),
+        "version": str(doc["version"]),
+        "game_versions": [str(v) for v in doc["game-versions"]],
+        "zip": str(doc["zip"]),
+        "sha256": str(doc["sha-256"]),
+        "size": int(doc["size"]),
+        "description": doc.get("description"),
+        "icon": doc.get("icon"),
+        "dependencies": deps,
+    }
+
+
+def fetch_latest_release_info(repo: str) -> dict | None:
+    url = f"https://api.github.com/repos/{repo}/releases/latest"
+    try:
+        release = json.loads(github_get(url).decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return None
+        raise
+
+    assets = {a["name"]: a for a in release.get("assets", [])}
+    parsed = None
+    if "e3.yml" in assets:
+        raw = github_get(assets["e3.yml"]["browser_download_url"], accept="application/octet-stream").decode("utf-8")
+        parsed = parse_e3_yml(raw)
+    elif "manifest.txt" in assets:
+        raw = github_get(assets["manifest.txt"]["browser_download_url"], accept="application/octet-stream").decode("utf-8")
+        parsed = parse_mscore_manifest(raw)
+    else:
+        return None
+
+    zip_name = parsed["zip"]
+    if zip_name not in assets:
+        raise ValueError(f"Release manifest references zip {zip_name!r}, which is not in release assets")
+
+    parsed["tag"] = release.get("tag_name")
+    parsed["published_at"] = release.get("published_at")
+    parsed["download_url"] = assets[zip_name]["browser_download_url"]
+    if parsed.get("icon") and not str(parsed["icon"]).startswith(("http://", "https://")):
+        icon_name = str(parsed["icon"])
+        if icon_name in assets:
+            parsed["icon"] = assets[icon_name]["browser_download_url"]
+    if not parsed.get("description"):
+        try:
+            repo_meta = json.loads(github_get(f"https://api.github.com/repos/{repo}").decode("utf-8"))
+            parsed["description"] = repo_meta.get("description") or None
+        except Exception:
+            pass
+    if not parsed.get("description"):
+        body = (release.get("body") or "").strip().splitlines()
+        parsed["description"] = body[0][:220] if body else None
+    return parsed
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--validate-only", action="store_true")
+    parser.add_argument("--strict-releases", action="store_true")
+    args = parser.parse_args()
+
+    seen_repos = set()
+    entries = []
+    errors = []
+
+    for yml_file in sorted(MODS_DIR.glob("*.yml")) + sorted(MODS_DIR.glob("*.yaml")):
+        try:
+            doc = yaml.safe_load(yml_file.read_text(encoding="utf-8"))
+            if not isinstance(doc, dict):
+                raise ValueError("File must contain a YAML mapping")
+            name = doc.get("name")
+            authors_raw = doc.get("authors")
+            repo_raw = doc.get("repo")
+            if not name or not authors_raw or not repo_raw:
+                raise ValueError("Required keys: name, authors, repo")
+            authors = [str(authors_raw)] if isinstance(authors_raw, str) else [str(a) for a in authors_raw]
+            repo = normalize_repo(str(repo_raw))
+            if repo.lower() in seen_repos:
+                raise ValueError(f"Duplicate repo entry: {repo}")
+            seen_repos.add(repo.lower())
+
+            release_info = fetch_latest_release_info(repo)
+            if release_info is None and args.strict_releases:
+                raise ValueError(f"No valid E3 (e3.yml) or MSCore (manifest.txt) latest release found for {repo}")
+
+            entry = {
+                "file": yml_file.name,
+                "name": str(name),
+                "authors": authors,
+                "repo": repo,
+                "format": release_info["format"] if release_info else None,
+                "latest_version": release_info["version"] if release_info else None,
+                "game_versions": release_info["game_versions"] if release_info else [],
+                "description": release_info["description"] if release_info else None,
+                "icon": release_info.get("icon") if release_info else None,
+                "dependencies": release_info["dependencies"] if release_info else [],
+                "published_at": release_info["published_at"] if release_info else None,
+                "size": release_info["size"] if release_info else None,
+            }
+            entries.append(entry)
+            status = f"{entry['format']} v{entry['latest_version']}" if release_info else "no release yet"
+            print(f"[OK] {yml_file.name}: {repo} ({status})")
+        except Exception as exc:
+            errors.append(f"{yml_file.name}: {exc}")
+            print(f"[ERR] {yml_file.name}: {exc}", file=sys.stderr)
+
+    if errors:
+        print(f"\nValidation failed with {len(errors)} error(s).", file=sys.stderr)
+        return 1
+
+    if not args.validate_only:
+        payload = {
+            "schema_version": 1,
+            "generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            "mods": entries,
+        }
+        INDEX_PATH.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+        print(f"\nWrote {INDEX_PATH} with {len(entries)} mods.")
+
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

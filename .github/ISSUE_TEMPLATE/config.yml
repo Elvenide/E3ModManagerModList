@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: E3 Mod Manager Repository
+    url: https://github.com/Elvenide/E3ModManager
+    about: Report bugs or request features for the E3 desktop app itself.

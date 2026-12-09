@@ -1,0 +1,253 @@
+{
+    "schema_version":  1,
+    "generated_at":  "2026-12-07T18:41:35.6200627Z",
+    "mods":  [
+                 {
+                     "file":  "mscore.yml",
+                     "name":  "MSCore",
+                     "authors":  [
+                                     "xxalex3xx97"
+                                 ],
+                     "repo":  "xxalex3xx97/MSCore",
+                     "format":  null,
+                     "latest_version":  null,
+                     "game_versions":  [
+
+                                       ],
+                     "description":  null,
+                     "dependencies":  [
+
+                                      ],
+                     "published_at":  null,
+                     "size":  null
+                 },
+                 {
+                     "file":  "better-map-markers.yml",
+                     "name":  "Better Map Markers",
+                     "authors":  [
+                                     "Elvenide"
+                                 ],
+                     "repo":  "Elvenide/MainSequenceBetterMapMarkers",
+                     "format":  null,
+                     "latest_version":  null,
+                     "game_versions":  [
+
+                                       ],
+                     "description":  null,
+                     "dependencies":  [
+
+                                      ],
+                     "published_at":  null,
+                     "size":  null
+                 },
+                 {
+                     "file":  "build-qol.yml",
+                     "name":  "Build QoL",
+                     "authors":  [
+                                     "Elvenide"
+                                 ],
+                     "repo":  "Elvenide/MainSequenceBuildQoL",
+                     "format":  null,
+                     "latest_version":  null,
+                     "game_versions":  [
+
+                                       ],
+                     "description":  null,
+                     "dependencies":  [
+
+                                      ],
+                     "published_at":  null,
+                     "size":  null
+                 },
+                 {
+                     "file":  "compact-splitters.yml",
+                     "name":  "Compact Splitters",
+                     "authors":  [
+                                     "Elvenide"
+                                 ],
+                     "repo":  "Elvenide/MainSequenceCompactSplitters",
+                     "format":  null,
+                     "latest_version":  null,
+                     "game_versions":  [
+
+                                       ],
+                     "description":  null,
+                     "dependencies":  [
+
+                                      ],
+                     "published_at":  null,
+                     "size":  null
+                 },
+                 {
+                     "file":  "elevator-qol.yml",
+                     "name":  "Elevator QoL",
+                     "authors":  [
+                                     "Elvenide"
+                                 ],
+                     "repo":  "Elvenide/MainSequenceElevatorQoL",
+                     "format":  null,
+                     "latest_version":  null,
+                     "game_versions":  [
+
+                                       ],
+                     "description":  null,
+                     "dependencies":  [
+
+                                      ],
+                     "published_at":  null,
+                     "size":  null
+                 },
+                 {
+                     "file":  "freecam-toggle.yml",
+                     "name":  "Freecam Toggle",
+                     "authors":  [
+                                     "Elvenide"
+                                 ],
+                     "repo":  "Elvenide/MainSequenceFreecamToggle",
+                     "format":  null,
+                     "latest_version":  null,
+                     "game_versions":  [
+
+                                       ],
+                     "description":  null,
+                     "dependencies":  [
+
+                                      ],
+                     "published_at":  null,
+                     "size":  null
+                 },
+                 {
+                     "file":  "hud-stats.yml",
+                     "name":  "HUD Stats",
+                     "authors":  [
+                                     "Elvenide"
+                                 ],
+                     "repo":  "Elvenide/MainSequenceHUDStats",
+                     "format":  null,
+                     "latest_version":  null,
+                     "game_versions":  [
+
+                                       ],
+                     "description":  null,
+                     "dependencies":  [
+
+                                      ],
+                     "published_at":  null,
+                     "size":  null
+                 },
+                 {
+                     "file":  "logistics-menu.yml",
+                     "name":  "Logistics Menu",
+                     "authors":  [
+                                     "Elvenide"
+                                 ],
+                     "repo":  "Elvenide/MainSequenceLogisticsMenu",
+                     "format":  null,
+                     "latest_version":  null,
+                     "game_versions":  [
+
+                                       ],
+                     "description":  null,
+                     "dependencies":  [
+
+                                      ],
+                     "published_at":  null,
+                     "size":  null
+                 },
+                 {
+                     "file":  "multiplayer-qol.yml",
+                     "name":  "Multiplayer QoL",
+                     "authors":  [
+                                     "Elvenide"
+                                 ],
+                     "repo":  "Elvenide/MainSequenceMultiplayerQoL",
+                     "format":  null,
+                     "latest_version":  null,
+                     "game_versions":  [
+
+                                       ],
+                     "description":  null,
+                     "dependencies":  [
+
+                                      ],
+                     "published_at":  null,
+                     "size":  null
+                 },
+                 {
+                     "file":  "power-qol.yml",
+                     "name":  "Power QoL",
+                     "authors":  [
+                                     "Elvenide"
+                                 ],
+                     "repo":  "Elvenide/MainSequencePowerQoL",
+                     "format":  null,
+                     "latest_version":  null,
+                     "game_versions":  [
+
+                                       ],
+                     "description":  null,
+                     "dependencies":  [
+
+                                      ],
+                     "published_at":  null,
+                     "size":  null
+                 },
+                 {
+                     "file":  "research-codex-qol.yml",
+                     "name":  "Research Codex QoL",
+                     "authors":  [
+                                     "Elvenide"
+                                 ],
+                     "repo":  "Elvenide/MainSequenceResearchCodexQoL",
+                     "format":  null,
+                     "latest_version":  null,
+                     "game_versions":  [
+
+                                       ],
+                     "description":  null,
+                     "dependencies":  [
+
+                                      ],
+                     "published_at":  null,
+                     "size":  null
+                 },
+                 {
+                     "file":  "ship-qol.yml",
+                     "name":  "Ship QoL",
+                     "authors":  [
+                                     "Elvenide"
+                                 ],
+                     "repo":  "Elvenide/MainSequenceShipQoL",
+                     "format":  null,
+                     "latest_version":  null,
+                     "game_versions":  [
+
+                                       ],
+                     "description":  null,
+                     "dependencies":  [
+
+                                      ],
+                     "published_at":  null,
+                     "size":  null
+                 },
+                 {
+                     "file":  "station-map.yml",
+                     "name":  "Station Map",
+                     "authors":  [
+                                     "Elvenide"
+                                 ],
+                     "repo":  "Elvenide/MainSequenceStationMap",
+                     "format":  null,
+                     "latest_version":  null,
+                     "game_versions":  [
+
+                                       ],
+                     "description":  null,
+                     "dependencies":  [
+
+                                      ],
+                     "published_at":  null,
+                     "size":  null
+                 }
+             ]
+}

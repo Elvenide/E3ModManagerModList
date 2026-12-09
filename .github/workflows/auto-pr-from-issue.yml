@@ -1,0 +1,87 @@
+name: Auto-PR from Mod Submission Issue
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  create-mod-pr:
+    if: contains(github.event.issue.labels.*.name, 'mod-submission')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install pyyaml
+
+      - name: Parse & validate mod submission
+        id: parse
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          set +e
+          python scripts/create_mod_yml_from_issue.py > out.json 2> err.txt
+          CODE=$?
+          set -e
+          if [ $CODE -ne 0 ]; then
+            {
+              echo "Automatic validation failed:"
+              echo ""
+              echo '```text'
+              cat err.txt
+              echo '```'
+              echo ""
+              echo "Please fix the issue above and open a new submission."
+            } > comment.md
+            gh issue comment "$ISSUE_NUMBER" --body-file comment.md
+            exit 1
+          fi
+
+      - name: Commit mod entry and open Pull Request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          MOD_FILE=$(jq -r .file out.json)
+          MOD_SLUG=$(jq -r .slug out.json)
+          MOD_NAME=$(jq -r .name out.json)
+          MOD_REPO=$(jq -r .repo out.json)
+          MOD_FORMAT=$(jq -r .format out.json)
+          MOD_VERSION=$(jq -r .version out.json)
+
+          BRANCH="mod-submission/${MOD_SLUG}-${ISSUE_NUMBER}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add -- "$MOD_FILE"
+          git commit -m "feat: add ${MOD_NAME} (${MOD_REPO})"
+          git push origin "$BRANCH"
+
+          {
+            printf 'Automated mod submission from #%s.\n\n' "$ISSUE_NUMBER"
+            printf -- '- **Mod Name:** %s\n' "$MOD_NAME"
+            printf -- '- **Repository:** https://github.com/%s\n' "$MOD_REPO"
+            printf -- '- **Detected Format:** `%s` (latest `v%s`)\n' "$MOD_FORMAT" "$MOD_VERSION"
+            printf -- '- **File:** `%s`\n\n' "$MOD_FILE"
+            printf 'Closes #%s\n' "$ISSUE_NUMBER"
+          } > pr_body.md
+
+          PR_URL=$(gh pr create \
+            --base main \
+            --head "$BRANCH" \
+            --title "Add ${MOD_NAME} (${MOD_REPO})" \
+            --body-file pr_body.md)
+
+          printf 'Validation passed! Opened Pull Request for review: %s\n' "$PR_URL" > pr_comment.md
+          gh issue comment "$ISSUE_NUMBER" --body-file pr_comment.md

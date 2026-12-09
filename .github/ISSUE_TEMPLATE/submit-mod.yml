@@ -1,0 +1,56 @@
+name: Submit a Mod
+description: Propose a Main Sequence mod for inclusion in the E3 Mod Browser
+title: "[Mod Submission] "
+labels: ["mod-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Fill out the fields below to submit your *Main Sequence* mod to the E3 Mod Browser.
+        An automated workflow will validate your latest GitHub Release (`e3.yml` or MSCore `manifest.txt`) and open a Pull Request for review automatically!
+
+  - type: input
+    id: name
+    attributes:
+      label: Mod Name
+      description: Human-readable display name of your mod.
+      placeholder: "e.g. Build QoL"
+    validations:
+      required: true
+
+  - type: input
+    id: authors
+    attributes:
+      label: Author(s)
+      description: Comma-separated list of author names.
+      placeholder: "e.g. Elvenide"
+    validations:
+      required: true
+
+  - type: input
+    id: repo
+    attributes:
+      label: GitHub Repository
+      description: Public GitHub repo in `owner/repo` format or full GitHub URL.
+      placeholder: "e.g. Elvenide/MainSequenceBuildQoL"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Mod Description
+      description: Briefly describe what your mod does for reviewers.
+      placeholder: "Adds conveyor scroll-to-rotate and hotbar build counts."
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Requirements Checklist
+      options:
+        - label: My mod's latest GitHub Release ships either an `e3.yml` (recommended) or an MSCore `manifest.txt` + `.zip` archive.
+          required: true
+        - label: I have tested this mod in Main Sequence and verified it installs cleanly.
+          required: true
