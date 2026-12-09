@@ -110,6 +110,24 @@ def parse_e3_yml(text: str) -> dict:
     }
 
 
+def fetch_total_downloads(repo: str) -> int:
+    """Sums download_count across all .zip assets in up to 100 releases (1 authenticated API call)."""
+    url = f"https://api.github.com/repos/{repo}/releases?per_page=100"
+    try:
+        releases = json.loads(github_get(url).decode("utf-8"))
+    except Exception:
+        return 0
+    if not isinstance(releases, list):
+        return 0
+    total = 0
+    for rel in releases:
+        for asset in rel.get("assets") or []:
+            name = str(asset.get("name") or "").lower()
+            if name.endswith(".zip"):
+                total += int(asset.get("download_count") or 0)
+    return total
+
+
 def fetch_latest_release_info(repo: str) -> dict | None:
     url = f"https://api.github.com/repos/{repo}/releases/latest"
     try:
@@ -183,6 +201,8 @@ def main() -> int:
             if release_info is None and args.strict_releases:
                 raise ValueError(f"No valid E3 (e3.yml) or MSCore (manifest.txt) latest release found for {repo}")
 
+            total_downloads = 0 if args.validate_only else fetch_total_downloads(repo)
+
             entry = {
                 "file": yml_file.name,
                 "name": str(name),
@@ -196,6 +216,7 @@ def main() -> int:
                 "dependencies": release_info["dependencies"] if release_info else [],
                 "published_at": release_info["published_at"] if release_info else None,
                 "size": release_info["size"] if release_info else None,
+                "downloads": total_downloads,
             }
             entries.append(entry)
             status = f"{entry['format']} v{entry['latest_version']}" if release_info else "no release yet"
