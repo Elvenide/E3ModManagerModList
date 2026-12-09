@@ -1,253 +1,221 @@
 {
-    "schema_version":  1,
-    "generated_at":  "2026-12-07T18:41:35.6200627Z",
-    "mods":  [
-                 {
-                     "file":  "mscore.yml",
-                     "name":  "MSCore",
-                     "authors":  [
-                                     "xxalex3xx97"
-                                 ],
-                     "repo":  "xxalex3xx97/MSCore",
-                     "format":  null,
-                     "latest_version":  null,
-                     "game_versions":  [
-
-                                       ],
-                     "description":  null,
-                     "dependencies":  [
-
-                                      ],
-                     "published_at":  null,
-                     "size":  null
-                 },
-                 {
-                     "file":  "better-map-markers.yml",
-                     "name":  "Better Map Markers",
-                     "authors":  [
-                                     "Elvenide"
-                                 ],
-                     "repo":  "Elvenide/MainSequenceBetterMapMarkers",
-                     "format":  null,
-                     "latest_version":  null,
-                     "game_versions":  [
-
-                                       ],
-                     "description":  null,
-                     "dependencies":  [
-
-                                      ],
-                     "published_at":  null,
-                     "size":  null
-                 },
-                 {
-                     "file":  "build-qol.yml",
-                     "name":  "Build QoL",
-                     "authors":  [
-                                     "Elvenide"
-                                 ],
-                     "repo":  "Elvenide/MainSequenceBuildQoL",
-                     "format":  null,
-                     "latest_version":  null,
-                     "game_versions":  [
-
-                                       ],
-                     "description":  null,
-                     "dependencies":  [
-
-                                      ],
-                     "published_at":  null,
-                     "size":  null
-                 },
-                 {
-                     "file":  "compact-splitters.yml",
-                     "name":  "Compact Splitters",
-                     "authors":  [
-                                     "Elvenide"
-                                 ],
-                     "repo":  "Elvenide/MainSequenceCompactSplitters",
-                     "format":  null,
-                     "latest_version":  null,
-                     "game_versions":  [
-
-                                       ],
-                     "description":  null,
-                     "dependencies":  [
-
-                                      ],
-                     "published_at":  null,
-                     "size":  null
-                 },
-                 {
-                     "file":  "elevator-qol.yml",
-                     "name":  "Elevator QoL",
-                     "authors":  [
-                                     "Elvenide"
-                                 ],
-                     "repo":  "Elvenide/MainSequenceElevatorQoL",
-                     "format":  null,
-                     "latest_version":  null,
-                     "game_versions":  [
-
-                                       ],
-                     "description":  null,
-                     "dependencies":  [
-
-                                      ],
-                     "published_at":  null,
-                     "size":  null
-                 },
-                 {
-                     "file":  "freecam-toggle.yml",
-                     "name":  "Freecam Toggle",
-                     "authors":  [
-                                     "Elvenide"
-                                 ],
-                     "repo":  "Elvenide/MainSequenceFreecamToggle",
-                     "format":  null,
-                     "latest_version":  null,
-                     "game_versions":  [
-
-                                       ],
-                     "description":  null,
-                     "dependencies":  [
-
-                                      ],
-                     "published_at":  null,
-                     "size":  null
-                 },
-                 {
-                     "file":  "hud-stats.yml",
-                     "name":  "HUD Stats",
-                     "authors":  [
-                                     "Elvenide"
-                                 ],
-                     "repo":  "Elvenide/MainSequenceHUDStats",
-                     "format":  null,
-                     "latest_version":  null,
-                     "game_versions":  [
-
-                                       ],
-                     "description":  null,
-                     "dependencies":  [
-
-                                      ],
-                     "published_at":  null,
-                     "size":  null
-                 },
-                 {
-                     "file":  "logistics-menu.yml",
-                     "name":  "Logistics Menu",
-                     "authors":  [
-                                     "Elvenide"
-                                 ],
-                     "repo":  "Elvenide/MainSequenceLogisticsMenu",
-                     "format":  null,
-                     "latest_version":  null,
-                     "game_versions":  [
-
-                                       ],
-                     "description":  null,
-                     "dependencies":  [
-
-                                      ],
-                     "published_at":  null,
-                     "size":  null
-                 },
-                 {
-                     "file":  "multiplayer-qol.yml",
-                     "name":  "Multiplayer QoL",
-                     "authors":  [
-                                     "Elvenide"
-                                 ],
-                     "repo":  "Elvenide/MainSequenceMultiplayerQoL",
-                     "format":  null,
-                     "latest_version":  null,
-                     "game_versions":  [
-
-                                       ],
-                     "description":  null,
-                     "dependencies":  [
-
-                                      ],
-                     "published_at":  null,
-                     "size":  null
-                 },
-                 {
-                     "file":  "power-qol.yml",
-                     "name":  "Power QoL",
-                     "authors":  [
-                                     "Elvenide"
-                                 ],
-                     "repo":  "Elvenide/MainSequencePowerQoL",
-                     "format":  null,
-                     "latest_version":  null,
-                     "game_versions":  [
-
-                                       ],
-                     "description":  null,
-                     "dependencies":  [
-
-                                      ],
-                     "published_at":  null,
-                     "size":  null
-                 },
-                 {
-                     "file":  "research-codex-qol.yml",
-                     "name":  "Research Codex QoL",
-                     "authors":  [
-                                     "Elvenide"
-                                 ],
-                     "repo":  "Elvenide/MainSequenceResearchCodexQoL",
-                     "format":  null,
-                     "latest_version":  null,
-                     "game_versions":  [
-
-                                       ],
-                     "description":  null,
-                     "dependencies":  [
-
-                                      ],
-                     "published_at":  null,
-                     "size":  null
-                 },
-                 {
-                     "file":  "ship-qol.yml",
-                     "name":  "Ship QoL",
-                     "authors":  [
-                                     "Elvenide"
-                                 ],
-                     "repo":  "Elvenide/MainSequenceShipQoL",
-                     "format":  null,
-                     "latest_version":  null,
-                     "game_versions":  [
-
-                                       ],
-                     "description":  null,
-                     "dependencies":  [
-
-                                      ],
-                     "published_at":  null,
-                     "size":  null
-                 },
-                 {
-                     "file":  "station-map.yml",
-                     "name":  "Station Map",
-                     "authors":  [
-                                     "Elvenide"
-                                 ],
-                     "repo":  "Elvenide/MainSequenceStationMap",
-                     "format":  null,
-                     "latest_version":  null,
-                     "game_versions":  [
-
-                                       ],
-                     "description":  null,
-                     "dependencies":  [
-
-                                      ],
-                     "published_at":  null,
-                     "size":  null
-                 }
-             ]
+  "schema_version": 1,
+  "generated_at": "2026-12-09T02:02:39.080445+00:00",
+  "mods": [
+    {
+      "file": "better-map-markers.yml",
+      "name": "Better Map Markers",
+      "authors": [
+        "Elvenide"
+      ],
+      "repo": "Elvenide/MainSequenceBetterMapMarkers",
+      "format": "e3",
+      "latest_version": "0.1.52",
+      "game_versions": [
+        ">= 0.1.0.114"
+      ],
+      "description": "Enhances Main Sequence's built-in Map Markers with custom colors, named off-screen HUD arrows, live player tracking, and save-safe waypoints.",
+      "icon": "https://github.com/Elvenide/MainSequenceBetterMapMarkers/releases/download/v0.1.52/icon.png",
+      "dependencies": [],
+      "published_at": "2026-12-08T06:22:43Z",
+      "size": 88626
+    },
+    {
+      "file": "build-qol.yml",
+      "name": "Build QoL",
+      "authors": [
+        "Elvenide"
+      ],
+      "repo": "Elvenide/MainSequenceBuildQoL",
+      "format": "mscore",
+      "latest_version": "0.1.5",
+      "game_versions": [],
+      "description": "Elvenide's Build QoL \u2014 Scroll-wheel machine/belt rotation and hotbar craftable build counts for Main Sequence (UE4SS Lua)",
+      "icon": null,
+      "dependencies": [],
+      "published_at": "2026-12-07T03:44:37Z",
+      "size": 63379
+    },
+    {
+      "file": "compact-splitters.yml",
+      "name": "Compact Splitters",
+      "authors": [
+        "Elvenide"
+      ],
+      "repo": "Elvenide/MainSequenceCompactSplitters",
+      "format": "mscore",
+      "latest_version": "0.1.5",
+      "game_versions": [],
+      "description": "Elvenide's Compact Splitters \u2014 Walk-through splitters/balancers (SP) and 2/3 height for splitters, balancers, and underground belts in Main Sequence (UE4SS Lua)",
+      "icon": null,
+      "dependencies": [],
+      "published_at": "2026-12-07T03:44:38Z",
+      "size": 63556
+    },
+    {
+      "file": "elevator-qol.yml",
+      "name": "Elevator QoL",
+      "authors": [
+        "Elvenide"
+      ],
+      "repo": "Elvenide/MainSequenceElevatorQoL",
+      "format": "mscore",
+      "latest_version": "0.1.6",
+      "game_versions": [],
+      "description": "Elvenide's Elevator QoL \u2014 Elevator floor hotkeys (1-0) and 3D world-space item port icons for Main Sequence (UE4SS Lua)",
+      "icon": null,
+      "dependencies": [],
+      "published_at": "2026-12-07T03:44:42Z",
+      "size": 67873
+    },
+    {
+      "file": "freecam-toggle.yml",
+      "name": "Freecam Toggle",
+      "authors": [
+        "Elvenide"
+      ],
+      "repo": "Elvenide/MainSequenceFreecamToggle",
+      "format": "mscore",
+      "latest_version": "0.1.3",
+      "game_versions": [],
+      "description": "Elvenide's Freecam Toggle \u2014 Single keybind to toggle Spectator Mode and Hide HUD simultaneously in Main Sequence (UE4SS Lua)",
+      "icon": null,
+      "dependencies": [],
+      "published_at": "2026-12-07T03:44:46Z",
+      "size": 18810
+    },
+    {
+      "file": "hud-stats.yml",
+      "name": "HUD Stats",
+      "authors": [
+        "Elvenide"
+      ],
+      "repo": "Elvenide/MainSequenceHUDStats",
+      "format": "mscore",
+      "latest_version": "0.1.7",
+      "game_versions": [],
+      "description": "Elvenide's HUD Stats \u2014 Live FPS and total save playtime in the bottom-right HUD for Main Sequence (UE4SS Lua)",
+      "icon": null,
+      "dependencies": [],
+      "published_at": "2026-12-07T03:44:51Z",
+      "size": 24730
+    },
+    {
+      "file": "logistics-menu.yml",
+      "name": "Logistics Menu",
+      "authors": [
+        "Elvenide"
+      ],
+      "repo": "Elvenide/MainSequenceLogisticsMenu",
+      "format": "mscore",
+      "latest_version": "0.1.7",
+      "game_versions": [],
+      "description": "Elvenide's Logistics Menu \u2014 Station-wide storage, machine status, and production rate monitor for Main Sequence (UE4SS Lua)",
+      "icon": null,
+      "dependencies": [],
+      "published_at": "2026-12-07T03:44:55Z",
+      "size": 68891
+    },
+    {
+      "file": "mscore.yml",
+      "name": "MSCore",
+      "authors": [
+        "xxalex3xx97"
+      ],
+      "repo": "xxalex3xx97/MSCore",
+      "format": "mscore",
+      "latest_version": "0.10.2",
+      "game_versions": [],
+      "description": "Mod loader and updater for Main Sequence (release binaries only)",
+      "icon": null,
+      "dependencies": [
+        {
+          "repo": "xxalex3xx97/MSCore",
+          "version": ">= 0.5.0"
+        }
+      ],
+      "published_at": "2026-12-08T19:31:53Z",
+      "size": 720530
+    },
+    {
+      "file": "multiplayer-qol.yml",
+      "name": "Multiplayer QoL",
+      "authors": [
+        "Elvenide"
+      ],
+      "repo": "Elvenide/MainSequenceMultiplayerQoL",
+      "format": "mscore",
+      "latest_version": "0.1.5",
+      "game_versions": [],
+      "description": "Elvenide's Multiplayer QoL \u2014 Player join/leave alerts and overhead 3D player nametags for Main Sequence (UE4SS Lua)",
+      "icon": null,
+      "dependencies": [],
+      "published_at": "2026-12-07T03:44:58Z",
+      "size": 59209
+    },
+    {
+      "file": "power-qol.yml",
+      "name": "Power QoL",
+      "authors": [
+        "Elvenide"
+      ],
+      "repo": "Elvenide/MainSequencePowerQoL",
+      "format": "mscore",
+      "latest_version": "0.1.6",
+      "game_versions": [],
+      "description": "Elvenide's Power QoL \u2014 Power Overview hotkey, colored satisfaction bars, and Ship/Station Designer power stats for Main Sequence (UE4SS Lua)",
+      "icon": null,
+      "dependencies": [],
+      "published_at": "2026-12-07T03:45:01Z",
+      "size": 73713
+    },
+    {
+      "file": "research-codex-qol.yml",
+      "name": "Research Codex QoL",
+      "authors": [
+        "Elvenide"
+      ],
+      "repo": "Elvenide/MainSequenceResearchCodexQoL",
+      "format": "mscore",
+      "latest_version": "0.1.5",
+      "game_versions": [],
+      "description": "Elvenide's Research & Codex QoL \u2014 Live search bars for Research and Codex menus plus drag-and-drop research queue reordering in Main Sequence (UE4SS Lua)",
+      "icon": null,
+      "dependencies": [],
+      "published_at": "2026-12-07T03:45:06Z",
+      "size": 68913
+    },
+    {
+      "file": "ship-qol.yml",
+      "name": "Ship QoL",
+      "authors": [
+        "Elvenide"
+      ],
+      "repo": "Elvenide/MainSequenceShipQoL",
+      "format": "mscore",
+      "latest_version": "0.1.5",
+      "game_versions": [],
+      "description": "Elvenide's Ship QoL \u2014 Toggleable 3rd-person ship camera with telemetry wings and instant zero-throttle stop for Main Sequence (UE4SS Lua)",
+      "icon": null,
+      "dependencies": [],
+      "published_at": "2026-12-07T03:45:07Z",
+      "size": 36453
+    },
+    {
+      "file": "station-map.yml",
+      "name": "Station Map",
+      "authors": [
+        "Elvenide"
+      ],
+      "repo": "Elvenide/MainSequenceStationMap",
+      "format": "mscore",
+      "latest_version": "0.2.1",
+      "game_versions": [],
+      "description": "Elvenide's Station Map \u2014 Interactive fullscreen 2D station map for Main Sequence (UE4SS Lua)",
+      "icon": null,
+      "dependencies": [],
+      "published_at": "2026-12-07T03:42:37Z",
+      "size": 227979
+    }
+  ]
 }
