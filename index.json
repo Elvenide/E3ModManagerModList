@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T19:58:29.966054+00:00",
+  "generated_at": "2026-12-10T13:00:19.087543+00:00",
   "mods": [
     {
       "file": "better-map-markers.yml",
@@ -38,7 +38,7 @@
       "dependencies": [],
       "published_at": "2026-12-09T02:13:59Z",
       "size": 63441,
-      "downloads": 22
+      "downloads": 23
     },
     {
       "file": "compact-splitters.yml",
@@ -95,7 +95,7 @@
       "dependencies": [],
       "published_at": "2026-12-09T02:14:47Z",
       "size": 18869,
-      "downloads": 10
+      "downloads": 11
     },
     {
       "file": "hud-stats.yml",
@@ -114,7 +114,7 @@
       "dependencies": [],
       "published_at": "2026-12-09T02:14:50Z",
       "size": 24787,
-      "downloads": 20
+      "downloads": 22
     },
     {
       "file": "logistics-menu.yml",
@@ -133,7 +133,7 @@
       "dependencies": [],
       "published_at": "2026-12-09T02:14:49Z",
       "size": 68950,
-      "downloads": 46
+      "downloads": 47
     },
     {
       "file": "mscore.yml",
@@ -155,7 +155,7 @@
       ],
       "published_at": "2026-12-08T19:31:53Z",
       "size": 720530,
-      "downloads": 423
+      "downloads": 432
     },
     {
       "file": "multiplayer-qol.yml",
@@ -193,7 +193,7 @@
       "dependencies": [],
       "published_at": "2026-12-09T02:14:56Z",
       "size": 73776,
-      "downloads": 27
+      "downloads": 28
     },
     {
       "file": "research-codex-qol.yml",
@@ -212,7 +212,7 @@
       "dependencies": [],
       "published_at": "2026-12-09T02:15:01Z",
       "size": 68974,
-      "downloads": 15
+      "downloads": 16
     },
     {
       "file": "ship-qol.yml",
@@ -231,7 +231,7 @@
       "dependencies": [],
       "published_at": "2026-12-09T02:15:02Z",
       "size": 36513,
-      "downloads": 18
+      "downloads": 19
     },
     {
       "file": "station-map.yml",
@@ -250,7 +250,7 @@
       "dependencies": [],
       "published_at": "2026-12-09T02:15:03Z",
       "size": 228043,
-      "downloads": 37
+      "downloads": 38
     }
   ]
 }
