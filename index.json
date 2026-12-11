@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-10T13:00:19.087543+00:00",
+  "generated_at": "2026-12-11T05:08:27.367548+00:00",
   "mods": [
     {
       "file": "better-map-markers.yml",
@@ -19,7 +19,12 @@
       "dependencies": [],
       "published_at": "2026-12-08T06:22:43Z",
       "size": 88626,
-      "downloads": 15
+      "downloads": 16,
+      "categories": [],
+      "images": [],
+      "donate": null,
+      "website": null,
+      "license": "MIT"
     },
     {
       "file": "build-qol.yml",
@@ -38,7 +43,12 @@
       "dependencies": [],
       "published_at": "2026-12-09T02:13:59Z",
       "size": 63441,
-      "downloads": 23
+      "downloads": 24,
+      "categories": [],
+      "images": [],
+      "donate": null,
+      "website": null,
+      "license": "MIT"
     },
     {
       "file": "compact-splitters.yml",
@@ -57,7 +67,12 @@
       "dependencies": [],
       "published_at": "2026-12-09T02:14:38Z",
       "size": 63616,
-      "downloads": 18
+      "downloads": 18,
+      "categories": [],
+      "images": [],
+      "donate": null,
+      "website": null,
+      "license": "MIT"
     },
     {
       "file": "elevator-qol.yml",
@@ -76,7 +91,12 @@
       "dependencies": [],
       "published_at": "2026-12-09T02:14:42Z",
       "size": 67936,
-      "downloads": 22
+      "downloads": 22,
+      "categories": [],
+      "images": [],
+      "donate": null,
+      "website": null,
+      "license": "MIT"
     },
     {
       "file": "freecam-toggle.yml",
@@ -95,7 +115,12 @@
       "dependencies": [],
       "published_at": "2026-12-09T02:14:47Z",
       "size": 18869,
-      "downloads": 11
+      "downloads": 11,
+      "categories": [],
+      "images": [],
+      "donate": null,
+      "website": null,
+      "license": "MIT"
     },
     {
       "file": "hud-stats.yml",
@@ -114,7 +139,12 @@
       "dependencies": [],
       "published_at": "2026-12-09T02:14:50Z",
       "size": 24787,
-      "downloads": 22
+      "downloads": 23,
+      "categories": [],
+      "images": [],
+      "donate": null,
+      "website": null,
+      "license": "MIT"
     },
     {
       "file": "logistics-menu.yml",
@@ -133,7 +163,12 @@
       "dependencies": [],
       "published_at": "2026-12-09T02:14:49Z",
       "size": 68950,
-      "downloads": 47
+      "downloads": 50,
+      "categories": [],
+      "images": [],
+      "donate": null,
+      "website": null,
+      "license": "MIT"
     },
     {
       "file": "mscore.yml",
@@ -155,7 +190,12 @@
       ],
       "published_at": "2026-12-08T19:31:53Z",
       "size": 720530,
-      "downloads": 432
+      "downloads": 438,
+      "categories": [],
+      "images": [],
+      "donate": null,
+      "website": null,
+      "license": null
     },
     {
       "file": "multiplayer-qol.yml",
@@ -174,7 +214,12 @@
       "dependencies": [],
       "published_at": "2026-12-09T02:14:59Z",
       "size": 59272,
-      "downloads": 10
+      "downloads": 10,
+      "categories": [],
+      "images": [],
+      "donate": null,
+      "website": null,
+      "license": "MIT"
     },
     {
       "file": "power-qol.yml",
@@ -193,7 +238,12 @@
       "dependencies": [],
       "published_at": "2026-12-09T02:14:56Z",
       "size": 73776,
-      "downloads": 28
+      "downloads": 28,
+      "categories": [],
+      "images": [],
+      "donate": null,
+      "website": null,
+      "license": "MIT"
     },
     {
       "file": "research-codex-qol.yml",
@@ -212,7 +262,12 @@
       "dependencies": [],
       "published_at": "2026-12-09T02:15:01Z",
       "size": 68974,
-      "downloads": 16
+      "downloads": 16,
+      "categories": [],
+      "images": [],
+      "donate": null,
+      "website": null,
+      "license": "MIT"
     },
     {
       "file": "ship-qol.yml",
@@ -231,7 +286,12 @@
       "dependencies": [],
       "published_at": "2026-12-09T02:15:02Z",
       "size": 36513,
-      "downloads": 19
+      "downloads": 19,
+      "categories": [],
+      "images": [],
+      "donate": null,
+      "website": null,
+      "license": "MIT"
     },
     {
       "file": "station-map.yml",
@@ -250,7 +310,12 @@
       "dependencies": [],
       "published_at": "2026-12-09T02:15:03Z",
       "size": 228043,
-      "downloads": 38
+      "downloads": 39,
+      "categories": [],
+      "images": [],
+      "donate": null,
+      "website": null,
+      "license": "MIT"
     }
   ]
 }
