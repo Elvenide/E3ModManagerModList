@@ -81,6 +81,60 @@ def parse_mscore_manifest(text: str) -> dict:
     }
 
 
+VALID_CATEGORIES = {
+    c.lower(): c
+    for c in [
+        "Aesthetics",
+        "Cheats",
+        "Equipment",
+        "Game Mechanics",
+        "Library",
+        "Machines",
+        "Management",
+        "Multiplayer",
+        "Optimization",
+        "Progression",
+        "Ship Modules",
+        "Station Modules",
+        "Utility",
+    ]
+}
+
+
+def normalize_categories(raw) -> list[str]:
+    if not isinstance(raw, list):
+        return []
+    out: list[str] = []
+    for item in raw:
+        key = str(item or "").strip().lower()
+        canonical = VALID_CATEGORIES.get(key)
+        if canonical and canonical not in out:
+            out.append(canonical)
+            if len(out) >= 4:
+                break
+    return out
+
+
+def normalize_images(raw) -> list[str]:
+    if not isinstance(raw, list):
+        return []
+    out: list[str] = []
+    for item in raw:
+        val = str(item or "").strip()
+        if val and val not in out:
+            out.append(val)
+            if len(out) >= 4:
+                break
+    return out
+
+
+def normalize_url(raw) -> str | None:
+    if not raw:
+        return None
+    val = str(raw).strip()
+    return val if val.startswith(("https://", "http://")) else None
+
+
 def parse_e3_yml(text: str) -> dict:
     doc = yaml.safe_load(text)
     if not isinstance(doc, dict):
@@ -96,6 +150,9 @@ def parse_e3_yml(text: str) -> dict:
         if not isinstance(dep, dict) or not dep.get("repo") or not dep.get("version"):
             raise ValueError("Each dependency in e3.yml must have 'repo' and 'version'")
         deps.append({"repo": normalize_repo(str(dep["repo"])), "version": str(dep["version"])})
+    raw_images = doc.get("images") or doc.get("example-images") or doc.get("example_images")
+    raw_donate = doc.get("donate") or doc.get("donation") or doc.get("donation-link") or doc.get("donation_link")
+    raw_website = doc.get("website") or doc.get("homepage") or doc.get("url")
     return {
         "format": "e3",
         "name": str(doc["name"]),
@@ -107,6 +164,10 @@ def parse_e3_yml(text: str) -> dict:
         "description": doc.get("description"),
         "icon": doc.get("icon"),
         "dependencies": deps,
+        "categories": normalize_categories(doc.get("categories")),
+        "images": normalize_images(raw_images),
+        "donate": normalize_url(raw_donate),
+        "website": normalize_url(raw_website),
     }
 
 
@@ -159,12 +220,32 @@ def fetch_latest_release_info(repo: str) -> dict | None:
         icon_name = str(parsed["icon"])
         if icon_name in assets:
             parsed["icon"] = assets[icon_name]["browser_download_url"]
-    if not parsed.get("description"):
-        try:
-            repo_meta = json.loads(github_get(f"https://api.github.com/repos/{repo}").decode("utf-8"))
-            parsed["description"] = repo_meta.get("description") or None
-        except Exception:
-            pass
+    resolved_images = []
+    for img in parsed.get("images") or []:
+        if str(img).startswith(("http://", "https://")):
+            resolved_images.append(str(img))
+        elif str(img) in assets:
+            resolved_images.append(assets[str(img)]["browser_download_url"])
+    parsed["images"] = resolved_images
+    repo_meta = {}
+    try:
+        repo_meta = json.loads(github_get(f"https://api.github.com/repos/{repo}").decode("utf-8"))
+    except Exception:
+        pass
+
+    license_info = repo_meta.get("license") if isinstance(repo_meta, dict) else None
+    license_name = None
+    if isinstance(license_info, dict):
+        spdx = str(license_info.get("spdx_id") or "").strip()
+        name = str(license_info.get("name") or "").strip()
+        if spdx and spdx.upper() != "NOASSERTION":
+            license_name = spdx
+        elif name and name.lower() != "other":
+            license_name = name
+    parsed["license"] = license_name
+
+    if not parsed.get("description") and isinstance(repo_meta, dict):
+        parsed["description"] = repo_meta.get("description") or None
     if not parsed.get("description"):
         body = (release.get("body") or "").strip().splitlines()
         parsed["description"] = body[0][:220] if body else None
@@ -217,6 +298,11 @@ def main() -> int:
                 "published_at": release_info["published_at"] if release_info else None,
                 "size": release_info["size"] if release_info else None,
                 "downloads": total_downloads,
+                "categories": release_info.get("categories", []) if release_info else [],
+                "images": release_info.get("images", []) if release_info else [],
+                "donate": release_info.get("donate") if release_info else None,
+                "website": release_info.get("website") if release_info else None,
+                "license": release_info.get("license") if release_info else None,
             }
             entries.append(entry)
             status = f"{entry['format']} v{entry['latest_version']}" if release_info else "no release yet"
