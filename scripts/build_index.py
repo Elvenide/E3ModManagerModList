@@ -262,9 +262,9 @@ def main() -> int:
     args = parser.parse_args()
 
     previous_by_repo: dict[str, dict] = {}
-    if INDEX_FILE.is_file():
+    if INDEX_PATH.is_file():
         try:
-            prev_doc = json.loads(INDEX_FILE.read_text(encoding="utf-8"))
+            prev_doc = json.loads(INDEX_PATH.read_text(encoding="utf-8"))
             for prev_mod in prev_doc.get("mods") or []:
                 if isinstance(prev_mod, dict) and prev_mod.get("repo"):
                     previous_by_repo[str(prev_mod["repo"]).lower()] = prev_mod

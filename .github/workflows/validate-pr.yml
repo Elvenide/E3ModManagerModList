@@ -17,6 +17,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y clamav
+          sudo systemctl stop clamav-freshclam || true
           sudo freshclam || true
       - name: Validate mods/*.yml, release manifests, and scan with ClamAV
         env:
