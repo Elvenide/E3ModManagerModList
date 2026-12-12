@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-11T08:53:31.426007+00:00",
+  "generated_at": "2026-12-12T23:08:20.260551+00:00",
   "mods": [
     {
       "file": "better-map-markers.yml",
@@ -11,6 +11,7 @@
       "repo": "Elvenide/MainSequenceBetterMapMarkers",
       "format": "e3",
       "latest_version": "0.1.52",
+      "sha256": "3919b87342ddf22ef8dc52ac67c68ae42a1ef23541edf137013194ef8a5f753c",
       "game_versions": [
         ">= 0.1.0.114"
       ],
@@ -35,6 +36,7 @@
       "repo": "Elvenide/MainSequenceBuildQoL",
       "format": "e3",
       "latest_version": "0.1.6",
+      "sha256": "eb8f98414a5591f03a403ce3c07f1c369ed3ea9f25ad88ee509b91cf09232bf7",
       "game_versions": [
         ">= 0.1.0.114"
       ],
@@ -59,6 +61,7 @@
       "repo": "Elvenide/MainSequenceCompactSplitters",
       "format": "e3",
       "latest_version": "0.1.6",
+      "sha256": "2731c89fb780a0fd693beacf71235377b73d753eccb67b02735f4b054a69ce5b",
       "game_versions": [
         ">= 0.1.0.114"
       ],
@@ -83,6 +86,7 @@
       "repo": "Elvenide/MainSequenceElevatorQoL",
       "format": "e3",
       "latest_version": "0.1.7",
+      "sha256": "52a43f873a0df9b0c83fc8204aca9760a7c0e3e11f4ace45ccf64081ae6ad052",
       "game_versions": [
         ">= 0.1.0.114"
       ],
@@ -107,6 +111,7 @@
       "repo": "Elvenide/MainSequenceFreecamToggle",
       "format": "e3",
       "latest_version": "0.1.4",
+      "sha256": "4c6736336e86399c08335797183b1f1ac16b473622e03403874a3b2b0afa21df",
       "game_versions": [
         ">= 0.1.0.114"
       ],
@@ -131,6 +136,7 @@
       "repo": "Elvenide/MainSequenceHUDStats",
       "format": "e3",
       "latest_version": "0.1.8",
+      "sha256": "30dded677820d0df8b402b2318715e5980121324f0836f603397e94d77a8faf9",
       "game_versions": [
         ">= 0.1.0.114"
       ],
@@ -155,6 +161,7 @@
       "repo": "Elvenide/MainSequenceLogisticsMenu",
       "format": "e3",
       "latest_version": "0.1.8",
+      "sha256": "dd66d821825eddf0ea2baec9e3b2f060c372016a5d99d71d3616bd0371e5e0de",
       "game_versions": [
         ">= 0.1.0.114"
       ],
@@ -179,6 +186,7 @@
       "repo": "xxalex3xx97/MSCore",
       "format": "mscore",
       "latest_version": "0.10.2",
+      "sha256": "f09c6885fde4e071953707edfb878b68a5a79e642caa0d7326ff4a05566c81ea",
       "game_versions": [],
       "description": "Mod loader and updater for Main Sequence (release binaries only)",
       "icon": null,
@@ -206,6 +214,7 @@
       "repo": "Elvenide/MainSequenceMultiplayerQoL",
       "format": "e3",
       "latest_version": "0.1.6",
+      "sha256": "afcc943c7f06a4508082bd7211c0c6c37d14aa1d6971489ac55dc12875adb793",
       "game_versions": [
         ">= 0.1.0.114"
       ],
@@ -230,6 +239,7 @@
       "repo": "Elvenide/MainSequencePowerQoL",
       "format": "e3",
       "latest_version": "0.1.7",
+      "sha256": "bf4aae17c52c18588279e38b88085ea95c831ddb10a8b8260220c9a36b95b06a",
       "game_versions": [
         ">= 0.1.0.114"
       ],
@@ -254,6 +264,7 @@
       "repo": "Elvenide/MainSequenceResearchCodexQoL",
       "format": "e3",
       "latest_version": "0.1.6",
+      "sha256": "a9b30d144ab537a322079f2d436d83895a90a24f5684d6d8e19c118a682b3de7",
       "game_versions": [
         ">= 0.1.0.114"
       ],
@@ -278,6 +289,7 @@
       "repo": "Elvenide/MainSequenceShipQoL",
       "format": "e3",
       "latest_version": "0.1.6",
+      "sha256": "8931b91d1d02913caacd401ac668527ed0c5e291b5a4b016f428b2fbc22d1043",
       "game_versions": [
         ">= 0.1.0.114"
       ],
@@ -302,6 +314,7 @@
       "repo": "Elvenide/MainSequenceStationMap",
       "format": "e3",
       "latest_version": "0.2.2",
+      "sha256": "28bf0938f3ea33f053c578df69135bbd37e102643ee2ef55c8d1ac6515b9227c",
       "game_versions": [
         ">= 0.1.0.114"
       ],
