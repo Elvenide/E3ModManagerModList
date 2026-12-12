@@ -6,12 +6,14 @@ on:
     paths:
       - "mods/**"
       - "scripts/build_index.py"
+      - "scripts/scan_release.py"
   schedule:
     - cron: "0 */6 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+  issues: write
 
 jobs:
   build-index:
@@ -22,10 +24,35 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pyyaml
-      - name: Generate index.json
+      - name: Install ClamAV
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clamav
+          sudo freshclam || true
+      - name: Generate index.json and scan new releases with ClamAV
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python scripts/build_index.py
+        run: python scripts/build_index.py --scan-new-releases --quarantine-report quarantine.json
+      - name: Alert maintainers on quarantined releases
+        if: always() && hashFiles('quarantine.json') != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          COUNT=$(jq 'length' quarantine.json)
+          if [ "$COUNT" -gt 0 ]; then
+            BODY_FILE=$(mktemp)
+            {
+              echo "The scheduled index scan quarantined **$COUNT** mod release(s) due to ClamAV detections or blocked executable files:"
+              echo ""
+              jq -r '.[] | "- **\(.name)** (`\(.repo)` v\(.version // "unknown")): ClamAV=\(.clamav_hits | join(", ") | if . == "" then "none" else . end); Blocked files=\(.blocked_files | join(", ") | if . == "" then "none" else . end)"' quarantine.json
+              echo ""
+              echo "Previous safe entries in `index.json` were preserved pending manual review."
+            } > "$BODY_FILE"
+            gh issue create \
+              --title "Security Alert: $COUNT mod release(s) quarantined by ClamAV/file scan" \
+              --body-file "$BODY_FILE"
+            rm -f "$BODY_FILE"
+          fi
       - name: Commit updated index.json if changed
         run: |
           git config user.name "github-actions[bot]"

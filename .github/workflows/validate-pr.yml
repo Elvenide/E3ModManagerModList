@@ -13,7 +13,12 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pyyaml
-      - name: Validate mods/*.yml and check release manifests
+      - name: Install ClamAV
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clamav
+          sudo freshclam || true
+      - name: Validate mods/*.yml, release manifests, and scan with ClamAV
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python scripts/build_index.py --validate-only --strict-releases
+        run: python scripts/build_index.py --validate-only --strict-releases --scan-all

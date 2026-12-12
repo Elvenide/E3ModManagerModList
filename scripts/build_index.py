@@ -256,11 +256,31 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--validate-only", action="store_true")
     parser.add_argument("--strict-releases", action="store_true")
+    parser.add_argument("--scan-all", action="store_true", help="Run ClamAV + safety scan on every mod release")
+    parser.add_argument("--scan-new-releases", action="store_true", help="Scan releases whose sha256 changed since previous index.json")
+    parser.add_argument("--quarantine-report", type=str, default=None, help="Write JSON list of quarantined releases")
     args = parser.parse_args()
+
+    previous_by_repo: dict[str, dict] = {}
+    if INDEX_FILE.is_file():
+        try:
+            prev_doc = json.loads(INDEX_FILE.read_text(encoding="utf-8"))
+            for prev_mod in prev_doc.get("mods") or []:
+                if isinstance(prev_mod, dict) and prev_mod.get("repo"):
+                    previous_by_repo[str(prev_mod["repo"]).lower()] = prev_mod
+        except Exception:
+            pass
+
+    if args.scan_all or args.scan_new_releases:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from scan_release import scan_zip_url
+    else:
+        scan_zip_url = None
 
     seen_repos = set()
     entries = []
     errors = []
+    quarantined = []
 
     for yml_file in sorted(MODS_DIR.glob("*.yml")) + sorted(MODS_DIR.glob("*.yaml")):
         try:
@@ -282,6 +302,40 @@ def main() -> int:
             if release_info is None and args.strict_releases:
                 raise ValueError(f"No valid E3 (e3.yml) or MSCore (manifest.txt) latest release found for {repo}")
 
+            prev_entry = previous_by_repo.get(repo.lower())
+            prev_sha = prev_entry.get("sha256") if prev_entry else None
+            new_sha = release_info.get("sha256") if release_info else None
+
+            should_scan = bool(
+                scan_zip_url
+                and release_info
+                and release_info.get("download_url")
+                and (args.scan_all or (args.scan_new_releases and new_sha != prev_sha))
+            )
+            if should_scan:
+                scan_result = scan_zip_url(release_info["download_url"])
+                for w in scan_result.get("warnings") or []:
+                    print(f"[WARN] {yml_file.name} ({repo}): {w}")
+                if scan_result.get("blocked"):
+                    reasons = (scan_result.get("clamav_hits") or []) + (scan_result.get("blocked_files") or [])
+                    reason_str = "; ".join(reasons)
+                    if args.validate_only:
+                        raise ValueError(f"Security scan failed: {reason_str}")
+                    print(f"[QUARANTINE] {yml_file.name} ({repo} v{release_info.get('version')}): {reason_str}", file=sys.stderr)
+                    quarantined.append({
+                        "file": yml_file.name,
+                        "name": str(name),
+                        "repo": repo,
+                        "version": release_info.get("version"),
+                        "sha256": new_sha,
+                        "clamav_hits": scan_result.get("clamav_hits") or [],
+                        "blocked_files": scan_result.get("blocked_files") or [],
+                        "warnings": scan_result.get("warnings") or [],
+                    })
+                    if prev_entry:
+                        entries.append(prev_entry)
+                    continue
+
             total_downloads = 0 if args.validate_only else fetch_total_downloads(repo)
 
             entry = {
@@ -291,6 +345,7 @@ def main() -> int:
                 "repo": repo,
                 "format": release_info["format"] if release_info else None,
                 "latest_version": release_info["version"] if release_info else None,
+                "sha256": new_sha,
                 "game_versions": release_info["game_versions"] if release_info else [],
                 "description": release_info["description"] if release_info else None,
                 "icon": release_info.get("icon") if release_info else None,
@@ -310,6 +365,11 @@ def main() -> int:
         except Exception as exc:
             errors.append(f"{yml_file.name}: {exc}")
             print(f"[ERR] {yml_file.name}: {exc}", file=sys.stderr)
+
+    if args.quarantine_report:
+        Path(args.quarantine_report).write_text(
+            json.dumps(quarantined, indent=2) + "\n", encoding="utf-8"
+        )
 
     if errors:
         print(f"\nValidation failed with {len(errors)} error(s).", file=sys.stderr)
