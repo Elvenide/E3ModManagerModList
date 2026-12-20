@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-19T20:53:49.435956+00:00",
+  "generated_at": "2026-12-20T03:40:51.230841+00:00",
   "mods": [
     {
       "file": "better-map-markers.yml",
@@ -185,8 +185,8 @@
       ],
       "repo": "xxalex3xx97/MSCore",
       "format": "mscore",
-      "latest_version": "0.10.2",
-      "sha256": "f09c6885fde4e071953707edfb878b68a5a79e642caa0d7326ff4a05566c81ea",
+      "latest_version": "0.10.3",
+      "sha256": "211d049155eb551b756fa712eed5c7af2b735e3a41dd241239239a5da37fd2cf",
       "game_versions": [],
       "description": "Mod loader and updater for Main Sequence (release binaries only)",
       "icon": null,
@@ -196,9 +196,9 @@
           "version": ">= 0.5.0"
         }
       ],
-      "published_at": "2026-12-08T19:31:53Z",
-      "size": 720530,
-      "downloads": 451,
+      "published_at": "2026-12-19T23:03:20Z",
+      "size": 720527,
+      "downloads": 456,
       "categories": [],
       "images": [],
       "donate": null,
