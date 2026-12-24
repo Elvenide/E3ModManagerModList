@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T13:15:16.594434+00:00",
+  "generated_at": "2026-12-24T22:30:01.526706+00:00",
   "mods": [
     {
       "file": "better-map-markers.yml",
@@ -198,7 +198,7 @@
       ],
       "published_at": "2026-12-19T23:03:20Z",
       "size": 720527,
-      "downloads": 477,
+      "downloads": 478,
       "categories": [],
       "images": [],
       "donate": null,
